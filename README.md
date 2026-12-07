@@ -11,7 +11,8 @@ Entrando a `/keystatic` (por ejemplo `charcas.co.uk/keystatic` cuando el sitio e
 Doble clic en `iniciar-editor.bat`. Se abre el panel en http://localhost:4321/keystatic y el sitio en http://localhost:4321.
 Los cambios se guardan como archivos dentro de `src/content` y `public/images`.
 
-## Publicarlo para que Rocío edite online (pendiente)
+## Publicado en Netlify
+El sitio está en https://charcas-oxford.netlify.app y el panel en /keystatic. Necesita en Netlify las variables KEYSTATIC_GITHUB_CLIENT_ID, KEYSTATIC_GITHUB_CLIENT_SECRET, KEYSTATIC_SECRET y PUBLIC_KEYSTATIC_GITHUB_APP_SLUG. Los pasos originales de publicación:
 1. Subir esta carpeta a un repositorio de GitHub.
 2. En `keystatic.config.ts` cambiar `storage: { kind: 'local' }` por `storage: { kind: 'github', repo: 'USUARIO/REPO' }`.
 3. Publicar el repositorio en Netlify (plan gratuito). El adaptador de Netlify ya está configurado para el build (`npm run build`).
