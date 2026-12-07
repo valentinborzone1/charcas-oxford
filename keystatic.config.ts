@@ -1,9 +1,10 @@
 import { config, fields, collection } from '@keystatic/core';
 
-// Where the content lives: local files while we work on the computer.
-// For Rocío to edit online this is switched to GitHub (see README).
 export default config({
-  storage: { kind: 'local' },
+  // On the computer: local files. On the published site: the GitHub repository.
+  storage: import.meta.env.PROD
+    ? { kind: 'github', repo: { owner: 'valentinborzone1', name: 'charcas-oxford' } }
+    : { kind: 'local' },
   ui: { brand: { name: 'Charcas Oxford' } },
 
   collections: {
