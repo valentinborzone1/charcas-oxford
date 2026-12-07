@@ -1,0 +1,17 @@
+{
+    "name":  "Medialunas",
+    "category":  "pastries",
+    "order":  100,
+    "description":  "Buttery, golden croissant-like pastries shaped as a half moon.",
+    "price":  20,
+    "details":  "12 units · 0,45Kg (Each)",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "no",
+    "optionsLabel":  "",
+    "options":  [
+
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/medialunas/medialunas.jpg"
+}

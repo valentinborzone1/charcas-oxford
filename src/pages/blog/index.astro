@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { createReader } from '@keystatic/core/reader';
+import keystaticConfig from '../../../keystatic.config';
+
+const reader = createReader(process.cwd(), keystaticConfig);
+const posts = (await reader.collections.posts.all())
+  .map(({ slug, entry }) => ({ slug, ...entry }))
+  .sort((a, b) => ((a.date ?? '') < (b.date ?? '') ? 1 : -1));
+
+const when = (iso: string | null) =>
+  iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const img = (p: string | null) => (p ? (p.startsWith('/') ? p : `/images/posts/${p}`) : '');
+---
+<Layout title="Blog" bodyClass="page-blog" active="blog">
+  <section class="page-title"><h1>Blog</h1></section>
+  {posts.length > 0 && (
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li class="post-card reveal from-below">
+          <a href={`/blog/${p.slug}`}>
+            {p.image && <img src={img(p.image)} alt="" loading="lazy" />}
+            <span class="post-meta">{when(p.date)}</span>
+            <h2>{p.title}</h2>
+            {p.summary && <p>{p.summary}</p>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</Layout>

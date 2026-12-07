@@ -1,0 +1,19 @@
+{
+    "name":  "Alfajores Bonobon",
+    "category":  "alfajores",
+    "order":  20,
+    "description":  "Lemon-flavoured cookies filled with a smooth peanut butter and white chocolate cream, coated in your choice of white or milk chocolate.",
+    "price":  20,
+    "details":  "6 units",
+    "allergens":  "Contains gluten, milk, egg and peanuts.",
+    "refrigeration":  "none",
+    "optionsLabel":  "Choose your coating",
+    "options":  [
+                    "Milk Chocolate-covered",
+                    "White Chocolate-covered",
+                    "Mix covered"
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/alfajor-bonobon/alfajor-bonobon.jpg"
+}

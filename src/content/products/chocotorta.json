@@ -1,0 +1,17 @@
+{
+    "name":  "Chocotorta",
+    "category":  "cakes",
+    "order":  90,
+    "description":  "No-bake chocolate biscuit cake layered with dulce de leche and cream cheese.",
+    "price":  26,
+    "details":  "1,6Kg",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "yes",
+    "optionsLabel":  "",
+    "options":  [
+
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/chocotorta/chocotorta.jpg"
+}

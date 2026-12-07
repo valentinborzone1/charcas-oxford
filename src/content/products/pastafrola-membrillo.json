@@ -1,0 +1,17 @@
+{
+    "name":  "Pastafrola de Membrillo",
+    "category":  "cakes",
+    "order":  50,
+    "description":  "Buttery shortcrust tart filled with a quince jam.",
+    "price":  25,
+    "details":  "1,6Kg",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "no",
+    "optionsLabel":  "",
+    "options":  [
+
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/pastafrola-membrillo/pastafrola-membrillo.jpg"
+}

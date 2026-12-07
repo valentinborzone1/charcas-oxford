@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { createReader } from '@keystatic/core/reader';
+import keystaticConfig from '../../keystatic.config';
+
+const reader = createReader(process.cwd(), keystaticConfig);
+const all = await reader.collections.products.all();
+const products = all
+  .map(({ slug, entry }) => ({ slug, ...entry }))
+  .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+// First product of each category: the three menu buttons jump to these.
+const firstOf = (cat: string) => products.find((p) => p.category === cat)?.slug;
+const categories = [
+  { label: 'Alfajores', id: firstOf('alfajores') },
+  { label: 'Cakes', id: firstOf('cakes') },
+  { label: 'Pastries', id: firstOf('pastries') },
+].filter((c) => c.id);
+
+const img = (p: string | null) => (p ? (p.startsWith('/') ? p : `/images/products/${p}`) : '');
+const refrigeration = (r: string) =>
+  r === 'yes' ? ' (Needs refrigeration)' : r === 'no' ? ' (Doesn’t need refrigeration)' : '';
+---
+<Layout title="Menu" bodyClass="page-shop" active="menu">
+  <section class="page-title"><h1>Menu</h1></section>
+  <nav class="menu-jump" aria-label="Categories">
+    {categories.map((c) => <a href={`#${c.id}`}>{c.label}</a>)}
+  </nav>
+
+  {products.map((p, i) => (
+    <article class="product" id={p.slug} data-price={p.price}>
+      <div class={`shot reveal ${i % 2 === 0 ? 'from-left' : 'from-right'}`}>
+        <img src={img(p.image)} alt={p.name} loading="lazy" />
+      </div>
+      <div class="info reveal from-below">
+        <h2>{p.name}</h2>
+        <p class="desc">{p.description}</p>
+        {p.options.length > 0 && (
+          <fieldset class="opts">
+            <legend>{p.optionsLabel}</legend>
+            {p.options.map((o, k) => (
+              <label class="chip"><input type="radio" name={`v-${p.slug}`} value={o} checked={k === 0} /><span>{o}</span></label>
+            ))}
+          </fieldset>
+        )}
+        {p.extraLabel && (
+          <label class="addon"><input type="checkbox" data-add={p.extraPrice ?? 1} /> {p.extraLabel}</label>
+        )}
+        <p class="facts"><b>{p.details}</b><br />{p.allergens}{refrigeration(p.refrigeration)}</p>
+        <div class="buy">
+          <div class="price" aria-label="Price"><span>£<span class="pv">{p.price}</span></span></div>
+        </div>
+      </div>
+    </article>
+  ))}
+
+  <script is:inline slot="scripts" src="/js/menu.js"></script>
+</Layout>

@@ -1,0 +1,20 @@
+{
+    "name":  "Alfajores de Chocolate",
+    "category":  "alfajores",
+    "order":  10,
+    "description":  "Two chocolate cookies, filled with dulce de leche and finished with a chocolate coating.",
+    "price":  20,
+    "details":  "6 units · 0,80Kg (Each)",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "no",
+    "optionsLabel":  "Choose your coating",
+    "options":  [
+                    "Milk Chocolate-covered",
+                    "White Chocolate-covered",
+                    "Dark Chocolate-covered",
+                    "Mix covered"
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/alfajor-chocolate/alfajor-chocolate.jpg"
+}

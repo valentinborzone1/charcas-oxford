@@ -1,0 +1,17 @@
+{
+    "name":  "Alfajores de Maicena",
+    "category":  "alfajores",
+    "order":  30,
+    "description":  "Light cornstarch cookies with dulce de leche and rolled in coconut.",
+    "price":  17,
+    "details":  "6 units · 0,80Kg (Each)",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "no",
+    "optionsLabel":  "",
+    "options":  [
+
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/alfajor-maicena/alfajor-maicena.jpg"
+}

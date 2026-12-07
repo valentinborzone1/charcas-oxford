@@ -1,0 +1,14 @@
+{
+  "name": "Torta de Ricotta",
+  "category": "cakes",
+  "order": 70,
+  "description": "Baked ricotta cake in a shortcrust tart, Italian-inspired.",
+  "price": 25,
+  "details": "1,4Kg",
+  "allergens": "Contains gluten, milk and egg.",
+  "refrigeration": "yes",
+  "options": [],
+  "extraLabel": "Add a layer of Dulce de Leche for £1",
+  "extraPrice": 1,
+  "image": "/images/products/torta-ricotta/image.jpg"
+}

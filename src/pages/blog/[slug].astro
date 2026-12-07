@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { createReader } from '@keystatic/core/reader';
+import keystaticConfig from '../../../keystatic.config';
+import Markdoc from '@markdoc/markdoc';
+
+export async function getStaticPaths() {
+  const reader = createReader(process.cwd(), keystaticConfig);
+  const posts = await reader.collections.posts.all();
+  return posts.map(({ slug }) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const reader = createReader(process.cwd(), keystaticConfig);
+const post = await reader.collections.posts.read(slug!);
+if (!post) return Astro.redirect('/blog');
+
+const { node } = await post.content();
+const html = Markdoc.renderers.html(Markdoc.transform(node));
+const when = post.date
+  ? new Date(post.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  : '';
+const cover = post.image ? (post.image.startsWith('/') ? post.image : `/images/posts/${post.image}`) : '';
+---
+<Layout title={post.title} bodyClass="page-blog" active="blog">
+  <article class="post">
+    <p class="post-meta">{when}</p>
+    <h1>{post.title}</h1>
+    {cover && <img class="post-cover" src={cover} alt="" />}
+    <div class="post-body" set:html={html} />
+    <p class="post-back"><a href="/blog">&larr; All posts</a></p>
+  </article>
+</Layout>

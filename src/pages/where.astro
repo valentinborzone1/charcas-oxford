@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { createReader } from '@keystatic/core/reader';
+import keystaticConfig from '../../keystatic.config';
+
+const reader = createReader(process.cwd(), keystaticConfig);
+const markets = (await reader.collections.markets.all())
+  .map(({ entry }) => entry)
+  .filter((m) => m.date)
+  .sort((a, b) => (a.date! < b.date! ? -1 : 1));
+
+const label = (iso: string) =>
+  new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const maps = (m: { venue: string; address: string }) =>
+  'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${m.venue}, ${m.address}`);
+---
+<Layout title="Where" bodyClass="page-where" active="where">
+  <section class="page-title">
+    <h1>Where</h1>
+    <p>We pop up at a variety of markets in and around Oxford. Pick a date and see where to find us.</p>
+  </section>
+
+  <section class="where-wrap">
+    <div class="cal reveal from-left" id="cal" aria-label="Market calendar">
+      <div class="cal-head">
+        <button class="cal-nav" id="cal-prev" type="button" aria-label="Previous month">&larr;</button>
+        <h2 id="cal-title"></h2>
+        <button class="cal-nav" id="cal-next" type="button" aria-label="Next month">&rarr;</button>
+      </div>
+      <div class="cal-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <p class="cal-key"><i></i> Market day</p>
+    </div>
+
+    <article class="market-card reveal from-right" id="market-card" aria-live="polite"></article>
+  </section>
+
+  <section class="all-dates reveal from-below">
+    <h2>All dates</h2>
+    <ul class="market-list" id="market-list">
+      {markets.map((m) => (
+        <li data-date={m.date} data-time={m.time} data-venue={m.venue} data-address={m.address} data-maps={maps(m)}>
+          <span class="d">{label(m.date!)}</span>
+          <span class="v"><b>{m.venue}</b>{m.address}</span>
+          <span class="t">{m.time}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <script is:inline slot="scripts" src="/js/where.js"></script>
+</Layout>

@@ -1,0 +1,18 @@
+{
+    "name":  "Medialunas rellenas",
+    "category":  "pastries",
+    "order":  110,
+    "description":  "Buttery, golden croissant-like pastries shaped as a half moon filled with Pastelera cream or Dulce de Leche.",
+    "price":  22,
+    "details":  "12 units · 0,55Kg (Each)",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "no",
+    "optionsLabel":  "Choose your filling",
+    "options":  [
+                    "Pastelera cream",
+                    "Dulce de Leche"
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/medialunas-rellenas/medialunas-rellenas.jpg"
+}

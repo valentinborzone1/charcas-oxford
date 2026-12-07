@@ -1,0 +1,17 @@
+{
+    "name":  "Pastafrola de Batata",
+    "category":  "cakes",
+    "order":  60,
+    "description":  "Buttery shortcrust tart filled with sweet potato/vanilla jam.",
+    "price":  25,
+    "details":  "1,6Kg",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "no",
+    "optionsLabel":  "",
+    "options":  [
+
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/pastafrola-batata/pastafrola-batata.jpg"
+}

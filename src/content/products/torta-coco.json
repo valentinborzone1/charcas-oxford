@@ -1,0 +1,17 @@
+{
+    "name":  "Torta de Coco \u0026 Dulce de Leche",
+    "category":  "cakes",
+    "order":  80,
+    "description":  "Sablé pastry base with dulce de leche and creamy coconut on top.",
+    "price":  25,
+    "details":  "1,6Kg",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "no",
+    "optionsLabel":  "",
+    "options":  [
+
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/torta-coco/torta-coco.jpg"
+}

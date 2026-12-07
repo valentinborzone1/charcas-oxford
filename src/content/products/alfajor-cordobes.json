@@ -1,0 +1,17 @@
+{
+    "name":  "Alfajores Cordobeses",
+    "category":  "alfajores",
+    "order":  40,
+    "description":  "Traditional alfajor from the province of Córdoba, filled with quince jam and topped with a lemon glaze.",
+    "price":  17,
+    "details":  "6 units · 0,80Kg (Each)",
+    "allergens":  "Contains gluten, milk and egg.",
+    "refrigeration":  "no",
+    "optionsLabel":  "",
+    "options":  [
+
+                ],
+    "extraLabel":  "",
+    "extraPrice":  0,
+    "image":  "/images/products/alfajor-cordobes/alfajor-cordobes.jpg"
+}

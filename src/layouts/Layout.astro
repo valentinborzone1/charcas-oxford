@@ -1,0 +1,49 @@
+---
+// Shared frame for every inner page: logo, menu, footer.
+const { title, bodyClass = '', active = '', shell = 'page-shell' } = Astro.props;
+const nav = [
+  { key: 'about', label: 'About Us', href: '/about' },
+  { key: 'where', label: 'Where', href: '/where' },
+  { key: 'menu', label: 'Menu', href: '/menu' },
+  { key: 'contact', label: 'Contact & Order', href: '/contact' },
+  { key: 'blog', label: 'Blog', href: '/blog' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} &mdash; Charcas Oxford</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class={bodyClass}>
+<div class={shell} style={shell === 'page-shell' ? undefined : 'position:relative;overflow:hidden'}>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="logo" href="/" aria-label="Charcas Oxford — home" style="--logo-size:230px">
+        <img src="/assets/logo.png" alt="Charcas" width="708" height="208">
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          {nav.map((n) => <li><a href={n.href} aria-current={n.key === active ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="site-foot">
+      <nav aria-label="Footer">
+        <ul class="nav">
+          {nav.map((n) => <li><a href={n.href} aria-current={n.key === active ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <small>&copy; Charcas Oxford &middot; hola@charcas.co.uk</small>
+    </footer>
+  </div>
+</div>
+<script is:inline src="/js/main.js"></script>
+<slot name="scripts" />
+</body>
+</html>
