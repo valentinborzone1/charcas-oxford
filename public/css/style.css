@@ -473,3 +473,24 @@ body.basket-open .drawer { transform: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-error { grid-column: 1 / -1; font-family: var(--f-sub); font-size: .9rem; line-height: 1.4; }
 .btn:disabled { opacity: .6; cursor: wait; }
+
+/* Blog article: every block type the editor offers */
+.post-body h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 2.2rem; }
+.post-body h4, .post-body h5, .post-body h6 { font-family: var(--f-sub); font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase; margin-top: 1.6rem; }
+.post-body article > h1 { margin-top: 2.2rem; }
+.post-body article > h4, .post-body article > h5, .post-body article > h6 { margin-top: 1.6rem; }
+.post-body strong { font-family: var(--f-sub); font-weight: 400; }
+.post-body em { font-style: italic; }
+.post-body s, .post-body del { opacity: .7; }
+.post-body code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--butter); border: 1.5px solid var(--ink); border-radius: 6px; padding: .05em .4em; }
+.post-body pre { background: var(--ink); color: var(--cream); border-radius: 16px; padding: 1.1rem 1.3rem; overflow-x: auto; }
+.post-body pre code { background: none; border: 0; padding: 0; color: inherit; font-size: .9rem; line-height: 1.6; }
+.post-body table { width: 100%; border-collapse: collapse; border: var(--edge); }
+@media (max-width: 640px) { .post-body table { display: block; overflow-x: auto; } }
+.post-body th, .post-body td { padding: .65rem .95rem; border: 1.5px solid var(--ink); text-align: left; font-size: .98rem; line-height: 1.5; vertical-align: top; }
+.post-body th { background: var(--butter); font-family: var(--f-sub); font-weight: 400; }
+.post-body li > p { display: inline; }
+.post-body ol { list-style: decimal; }
+.post-body ul { list-style: disc; }
+.post-body li + li { margin-top: .35rem; }
+.post-body figure { margin: 0; }
