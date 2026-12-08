@@ -14,12 +14,12 @@ if (!location.hash) {
   window.addEventListener('load', () => { toTop(); setTimeout(toTop, 60); });
   window.addEventListener('pageshow', toTop);
 }
-// Slide-in on scroll
+// Slide-in on scroll (threshold 0: very tall blocks, like long articles on a phone, must still appear)
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   });
-}, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+}, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 // Duplicate ticker content for a seamless loop

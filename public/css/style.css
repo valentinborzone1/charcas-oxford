@@ -494,3 +494,5 @@ body.basket-open .drawer { transform: none; }
 .post-body ul { list-style: disc; }
 .post-body li + li { margin-top: .35rem; }
 .post-body figure { margin: 0; }
+/* Blog list on phones: the first card's "Read more" sits on the right, away from its rounded corner */
+@media (max-width: 600px) { .post-card--a .more { align-self: flex-end; } }
