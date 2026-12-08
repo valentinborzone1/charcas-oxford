@@ -16,13 +16,14 @@ const img = (p: string | null) => (p ? (p.startsWith('/') ? p : `/images/posts/$
   <section class="page-title"><h1>Blog</h1></section>
   {posts.length > 0 && (
     <ul class="post-list">
-      {posts.map((p) => (
-        <li class="post-card reveal from-below">
+      {posts.map((p, i) => (
+        <li class={`post-card post-card--${i % 2 === 0 ? 'a' : 'b'} reveal ${i % 2 === 0 ? 'from-left' : 'from-right'}`}>
           <a href={`/blog/${p.slug}`}>
-            {p.image && <img src={img(p.image)} alt="" loading="lazy" />}
-            <span class="post-meta">{when(p.date)}</span>
+            {p.image && <span class="post-thumb"><img src={img(p.image)} alt="" loading="lazy" /></span>}
+            <span class="pill">{when(p.date)}</span>
             <h2>{p.title}</h2>
             {p.summary && <p>{p.summary}</p>}
+            <span class="more">Read more <span>→</span></span>
           </a>
         </li>
       ))}

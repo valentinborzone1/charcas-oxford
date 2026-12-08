@@ -24,10 +24,18 @@ const cover = post.image ? (post.image.startsWith('/') ? post.image : `/images/p
 ---
 <Layout title={post.title} bodyClass="page-blog" active="blog">
   <article class="post">
-    <p class="post-meta">{when}</p>
-    <h1>{post.title}</h1>
-    {cover && <img class="post-cover" src={cover} alt="" />}
-    <div class="post-body" set:html={html} />
-    <p class="post-back"><a href="/blog">&larr; All posts</a></p>
+    <header class="post-head">
+      <span class="eyebrow">{when}</span>
+      <h1>{post.title}</h1>
+      {post.summary && <p class="post-lead reveal from-left">{post.summary}</p>}
+    </header>
+
+    {cover && <div class="post-cover reveal from-below"><img src={cover} alt="" /></div>}
+
+    <div class="post-body reveal from-right" set:html={html} />
+
+    <div class="next reveal from-below">
+      <a href="/blog"><span class="back">←</span> All posts</a>
+    </div>
   </article>
 </Layout>

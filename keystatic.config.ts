@@ -103,7 +103,10 @@ export default config({
           directory: 'public/images/posts',
           publicPath: '/images/posts/',
         }),
-        content: fields.markdoc({ label: 'Post' }),
+        content: fields.markdoc({
+          label: 'Post',
+          options: { image: { directory: 'public/images/posts', publicPath: '/images/posts/' } },
+        }),
       },
     }),
   },

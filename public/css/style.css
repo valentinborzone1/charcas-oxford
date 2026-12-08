@@ -426,24 +426,49 @@ body.basket-open .drawer { transform: none; }
 .door:nth-child(4) h3 { white-space: normal; text-align: center; line-height: 1.1; }
 
 /* ==========================================================
-   BLOG posts (added with the CMS)
+   BLOG (articles written from the CMS) — same look as About Us
    ========================================================== */
-.post-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 2rem; position: relative; z-index: 2; padding-bottom: 3rem; }
-.post-card a { display: block; height: 100%; text-decoration: none; background: var(--cream); border: var(--edge); box-shadow: var(--pop); border-radius: 28px 60px 28px 60px; padding: 1.5rem; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.page-blog main { min-height: 38vh; }
+
+/* list of articles */
+.post-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); position: relative; z-index: 2; padding-bottom: 3rem; }
+.post-card a { display: flex; flex-direction: column; gap: .9rem; height: 100%; text-decoration: none; background: var(--cream); border: var(--edge); box-shadow: var(--pop); padding: clamp(1.4rem, 3vw, 2rem); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.post-card--a a { border-radius: 28px 90px 28px 90px; }
+.post-card--b a { border-radius: 90px 28px 90px 28px; background: var(--sky); }
 .post-card a:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
-.post-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: var(--edge); border-radius: 18px; margin-bottom: 1rem; }
-.post-card h2 { font-size: 1.9rem; margin: .3rem 0 .6rem; }
-.post-meta { font-family: var(--f-sub); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
-.post { position: relative; z-index: 2; max-width: 720px; padding: clamp(2rem, 6vh, 4rem) 0; }
-.post h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin: .4rem 0 1.5rem; }
-.post-cover { width: 100%; border: var(--edge); border-radius: 28px 60px 28px 60px; box-shadow: var(--pop); margin-bottom: 2rem; }
-.post-body > * + * { margin-top: 1.1rem; }
-.post-body h2, .post-body h3 { margin-top: 2rem; }
-.post-body h2 { font-size: 2rem; }
-.post-body a { text-underline-offset: 3px; }
-.post-body img { max-width: 100%; border-radius: 16px; }
+.post-thumb { display: block; }
+.post-thumb img { width: 100%; aspect-ratio: 3 / 2.1; object-fit: cover; border: var(--edge); border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; transition: transform .7s var(--ease); }
+.post-card a:hover .post-thumb img { transform: rotate(-1.5deg) scale(1.02); }
+.pill { align-self: flex-start; font-family: var(--f-sub); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; padding: .3rem .85rem; border: var(--edge); border-radius: 99px; background: var(--butter); }
+.post-card h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
+.post-card p { font-size: .98rem; line-height: 1.6; }
+.post-card .more { margin-top: auto; font-family: var(--f-sub); font-size: .95rem; }
+.post-card .more span { display: inline-block; transition: transform .4s var(--ease); }
+.post-card a:hover .more span { transform: translateX(6px); }
+
+/* a single article */
+.post { position: relative; z-index: 2; padding-bottom: 2rem; }
+.post-head { padding: clamp(2rem, 6vh, 4rem) 0 clamp(1.5rem, 4vh, 2.5rem); }
+.post-head .eyebrow { margin-bottom: 1.1rem; }
+.post-head h1 { font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1.05; max-width: 14ch; }
+.post-lead { font-family: var(--f-sub); font-size: clamp(1.2rem, 2.2vw, 1.55rem); line-height: 1.4; max-width: 34ch; margin-top: clamp(1.2rem, 3vh, 2rem); }
+.post-cover { position: relative; width: min(760px, 100%); margin: 0 0 clamp(2rem, 6vh, 3.5rem) auto; }
+.post-cover::before { content: ""; position: absolute; inset: 7% 5% -6% -5%; background: var(--sky); border: var(--edge); border-radius: 50% 50% 46% 54% / 56% 44% 56% 44%; transform: rotate(3deg); }
+.post-cover img { position: relative; width: 100%; aspect-ratio: 3 / 2.1; object-fit: cover; border: var(--edge); border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; box-shadow: var(--pop); }
+.post-body { width: min(820px, 100%); background: var(--cream); border: var(--edge); box-shadow: var(--pop); border-radius: 28px 90px 28px 90px; padding: clamp(1.75rem, 4vw, 3.25rem); margin-bottom: clamp(2.5rem, 7vh, 4rem); }
+.post-body article > * + *, .post-body > * + * { margin-top: 1.2rem; }
+.post-body h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
+.post-body article > h2, .post-body article > h3 { margin-top: 2.2rem; }
+.post-body h3 { font-size: 1.3rem; }
+.post-body > :first-child, .post-body article > :first-child { margin-top: 0; }
+.post-body p, .post-body li { font-size: 1.05rem; line-height: 1.8; }
+.post-body a { text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .post-body ul, .post-body ol { padding-left: 1.4rem; }
-.post-back { margin-top: 2.5rem; }
+.post-body blockquote { font-family: var(--f-sub); font-size: 1.25rem; line-height: 1.5; padding: .4rem 0 .4rem 1.2rem; border-left: 4px solid var(--ink); }
+.post-body img { width: 100%; border: var(--edge); border-radius: 20px; }
+.post-body hr { border: 0; border-top: 2px dashed var(--ink); margin: 2rem 0; }
+.next .back { display: inline-block; transition: transform .4s var(--ease); }
+.next a:hover .back { transform: translateX(-6px); }
 /* Contact form: spam trap and error message */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-error { grid-column: 1 / -1; font-family: var(--f-sub); font-size: .9rem; line-height: 1.4; }
