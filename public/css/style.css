@@ -444,3 +444,7 @@ body.basket-open .drawer { transform: none; }
 .post-body img { max-width: 100%; border-radius: 16px; }
 .post-body ul, .post-body ol { padding-left: 1.4rem; }
 .post-back { margin-top: 2.5rem; }
+/* Contact form: spam trap and error message */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { grid-column: 1 / -1; font-family: var(--f-sub); font-size: .9rem; line-height: 1.4; }
+.btn:disabled { opacity: .6; cursor: wait; }

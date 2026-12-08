@@ -5,20 +5,44 @@ import Layout from '../layouts/Layout.astro';
   <section class="page-title"><h1>Contact &amp; Order</h1></section>
   <section class="contact-wrap">
     <p class="contact-intro reveal from-left">We would be happy to receive your order or answer any questions you may have. Simply fill in the details below or send us an email at <a href="mailto:hola@charcas.co.uk">hola@charcas.co.uk</a></p>
-    <form class="form reveal from-right" id="contact-form" novalidate>
+    <form class="form reveal from-right" id="contact-form" name="contact" method="POST" action="/contact" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
       <div class="form-fields">
         <div class="field"><label for="name">Full name (required)</label><input id="name" name="name" type="text" maxlength="40" required autocomplete="name"></div>
         <div class="field"><label for="email">Email (required)</label><input id="email" name="email" type="email" maxlength="50" required autocomplete="email"></div>
         <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" maxlength="25" autocomplete="tel"></div>
         <div class="field field-wide"><label for="message">Message / Questions / Comments</label><textarea id="message" name="message" maxlength="350"></textarea><span class="count" aria-live="polite"><span id="msg-count">0</span> / 350</span></div>
-        <button class="btn" type="submit">Send message <span>&rarr;</span></button>
+        <p class="form-error" id="form-error" role="alert" hidden>Something went wrong and your message was not sent. Please try again, or email us at hola@charcas.co.uk.</p>
+        <button class="btn" type="submit" id="send-btn">Send message <span>&rarr;</span></button>
       </div>
       <div class="form-done" role="status"><h2>Thank you!</h2><p>We&rsquo;ve got your message and will be in touch soon.</p></div>
     </form>
   </section>
   <script is:inline slot="scripts">
-    const form=document.getElementById('contact-form'),msg=document.getElementById('message'),cnt=document.getElementById('msg-count');
-    msg.addEventListener('input',()=>cnt.textContent=msg.value.length);
-    form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;form.classList.add('sent');});
+    const form = document.getElementById('contact-form');
+    const msg = document.getElementById('message');
+    const cnt = document.getElementById('msg-count');
+    const err = document.getElementById('form-error');
+    const btn = document.getElementById('send-btn');
+    msg.addEventListener('input', () => cnt.textContent = msg.value.length);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      if (!form.reportValidity()) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch('/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        if (!res.ok) throw new Error('status ' + res.status);
+        form.classList.add('sent');
+      } catch (_) {
+        err.hidden = false;
+        btn.disabled = false;
+      }
+    });
   </script>
 </Layout>
